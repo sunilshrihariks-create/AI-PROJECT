@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>📰 Fake News Detector</h1>
+        <p class="subtitle">AI-powered system to detect REAL vs FAKE news</p>
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+
+            <textarea name="news" placeholder="Paste news here..."></textarea>
+
+            <p class="or-text">OR upload image</p>
+            <input type="file" name="image">
+
+            <button type="submit">🔍 Analyze News</button>
+
+        </form>
+
+        {% if prediction %}
+
+        <div class="result-box">
+
+            <h2>Result</h2>
+
+            <div class="prediction 
+                {% if 'REAL' in prediction %}real-text{% else %}fake-text{% endif %}">
+                {{ prediction }}
+            </div>
+
+            <!-- Progress Bars -->
+            <div class="progress-container">
+                <p>Real News: {{ real_percent }}%</p>
+                <div class="progress-bar">
+                    <div class="progress real" style="width: {{ real_percent }}%"></div>
+                </div>
+
+                <p>Fake News: {{ fake_percent }}%</p>
+                <div class="progress-bar">
+                    <div class="progress fake" style="width: {{ fake_percent }}%"></div>
+                </div>
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <!-- 🔗 Related Articles -->
+        {% if articles %}
+        <div class="articles">
+            <h3>📰 Related News Articles</h3>
+            <ul>
+                {% for a in articles %}
+                <li>{{ a }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
